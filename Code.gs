@@ -816,63 +816,73 @@ function importerLicencesUneFois_() {
 // Classements (et licences manquantes) relevés sur l'export FFT « Liste des adhérents » du 01/12/2026
 // (hommes du club ; seuls nom, licence et classement). Ne touche qu'aux joueurs déjà dans l'onglet
 // Joueurs, retrouvés par leur licence, sinon par leur nom s'ils n'ont pas encore de licence (ou la même) :
-// n'ajoute personne. Met le classement à jour et complète la licence si elle manque.
+// « Paul G », « Paul Guitton » ou « Paul Gu » (seulement si un seul joueur correspond). N'ajoute personne. Met le classement à jour et complète la licence si elle manque.
 var MAJ_CLASSEMENTS_LE = '2026-12-01';
 var CLASSEMENTS_A_METTRE_A_JOUR = [
-  { nom: 'Jacques B', licence: '9466127 T', classement: '40' },
-  { nom: 'Gabriel B', licence: '9148619 A', classement: 'NC' },
-  { nom: 'Loris B', licence: '2596472 B', classement: 'NC' },
-  { nom: 'Lenzo B', licence: '2591720 L', classement: 'NC' },
-  { nom: 'Baptiste B', licence: '4331416 K', classement: 'NC' },
-  { nom: 'Pierre C', licence: '1744628 J', classement: 'NC' },
-  { nom: 'Cédric C', licence: '6177519 U', classement: 'NC' },
-  { nom: 'Fabien C', licence: '7362942 X', classement: '30/3' },
-  { nom: 'Julian C', licence: '0198457 N', classement: '30/1' },
-  { nom: 'Pierre D', licence: '1355779 X', classement: '30/1' },
-  { nom: 'Marceau G', licence: '4331405 Y', classement: 'NC' },
-  { nom: 'Soan G', licence: '2912424 C', classement: 'NC' },
-  { nom: 'Théo G', licence: '9125927 K', classement: 'NC' },
-  { nom: 'Alexandre G', licence: '2866450 F', classement: 'NC' },
-  { nom: 'Louis G', licence: '4331408 B', classement: '40' },
-  { nom: 'Emmanuel G', licence: '1198167 E', classement: '30/3' },
-  { nom: 'Adrien G', licence: '4138527 Y', classement: '30/3' },
-  { nom: 'Florent G', licence: '3963761 K', classement: '30/1' },
-  { nom: 'Paul G', licence: '9890874 Z', classement: '40' },
-  { nom: 'Alexis H', licence: '2596557 U', classement: '40' },
-  { nom: 'Matthieu J', licence: '4030840 X', classement: '30/1' },
-  { nom: 'Camille K', licence: '2912429 H', classement: 'NC' },
-  { nom: 'Adem K', licence: '3598139 V', classement: '40' },
-  { nom: 'Malone L', licence: '9125930 N', classement: 'NC' },
-  { nom: 'Manohe L', licence: '9125935 U', classement: 'NC' },
-  { nom: 'Johann L', licence: '9269783 A', classement: '30' },
-  { nom: 'Samy L', licence: '5911470 K', classement: '30/4' },
-  { nom: 'Bruno M', licence: '9126011 B', classement: 'NC' },
-  { nom: 'Sofiane M', licence: '1931054 W', classement: 'NC' },
-  { nom: 'Julien M', licence: '1198169 G', classement: '30/3' },
-  { nom: 'Eliott M', licence: '9125968 E', classement: 'NC' },
-  { nom: 'Anthonin M', licence: '0717900 A', classement: '40' },
-  { nom: 'Simon P', licence: '3598142 Y', classement: '40' },
-  { nom: 'Diego P', licence: '3598146 C', classement: 'NC' },
-  { nom: 'Manoé P', licence: '2029985 E', classement: 'NC' },
-  { nom: 'Sylvain P', licence: '7882502 L', classement: '30/2' },
-  { nom: 'Nicolas P', licence: '2912430 J', classement: '30/4' },
-  { nom: 'Thomas P', licence: '0467918 F', classement: '40' },
-  { nom: 'Xavier P', licence: '5742413 C', classement: '40' },
-  { nom: 'Thibault P', licence: '2596438 P', classement: '40' },
-  { nom: 'Anthony P', licence: '3266667 Z', classement: '30/1' },
-  { nom: 'Pierre P', licence: '3598148 E', classement: 'NC' },
-  { nom: 'Mathew R', licence: '0717901 B', classement: 'NC' },
-  { nom: 'Nolan R', licence: '2596445 X', classement: 'NC' },
-  { nom: 'Jonathan R', licence: '4331409 C', classement: 'NC' },
-  { nom: 'Mathéo R', licence: '3711504 T', classement: 'NC' },
-  { nom: 'Quentin S', licence: '9125985 Y', classement: '40' },
-  { nom: 'Alexandre Y', licence: '1198155 S', classement: '40' },
-  { nom: 'Jacky Y', licence: '5631119 F', classement: '30/2' },
+  { nom: 'Jacques B', complet: 'Jacques Barotin', licence: '9466127 T', classement: '40' },
+  { nom: 'Gabriel B', complet: 'Gabriel Bonneau', licence: '9148619 A', classement: 'NC' },
+  { nom: 'Loris B', complet: 'Loris Boudaud', licence: '2596472 B', classement: 'NC' },
+  { nom: 'Lenzo B', complet: 'Lenzo Boumard', licence: '2591720 L', classement: 'NC' },
+  { nom: 'Baptiste B', complet: 'Baptiste Brochard', licence: '4331416 K', classement: 'NC' },
+  { nom: 'Pierre C', complet: 'Pierre Chaigneau', licence: '1744628 J', classement: 'NC' },
+  { nom: 'Cédric C', complet: 'Cédric Charbonneau', licence: '6177519 U', classement: 'NC' },
+  { nom: 'Fabien C', complet: 'Fabien Chauvineau', licence: '7362942 X', classement: '30/3' },
+  { nom: 'Julian C', complet: 'Julian Corre', licence: '0198457 N', classement: '30/1' },
+  { nom: 'Pierre D', complet: 'Pierre De Forville', licence: '1355779 X', classement: '30/1' },
+  { nom: 'Marceau G', complet: 'Marceau Gaborieau', licence: '4331405 Y', classement: 'NC' },
+  { nom: 'Soan G', complet: 'Soan Gautron', licence: '2912424 C', classement: 'NC' },
+  { nom: 'Théo G', complet: 'Théo Gilbert', licence: '9125927 K', classement: 'NC' },
+  { nom: 'Alexandre G', complet: 'Alexandre Girardeau', licence: '2866450 F', classement: 'NC' },
+  { nom: 'Louis G', complet: 'Louis Girardeau', licence: '4331408 B', classement: '40' },
+  { nom: 'Emmanuel G', complet: 'Emmanuel Godet', licence: '1198167 E', classement: '30/3' },
+  { nom: 'Adrien G', complet: 'Adrien Guery', licence: '4138527 Y', classement: '30/3' },
+  { nom: 'Florent G', complet: 'Florent Guery', licence: '3963761 K', classement: '30/1' },
+  { nom: 'Paul G', complet: 'Paul Guitton', licence: '9890874 Z', classement: '40' },
+  { nom: 'Alexis H', complet: 'Alexis Hermouet', licence: '2596557 U', classement: '40' },
+  { nom: 'Matthieu J', complet: 'Matthieu Jamin', licence: '4030840 X', classement: '30/1' },
+  { nom: 'Camille K', complet: 'Camille Kita', licence: '2912429 H', classement: 'NC' },
+  { nom: 'Adem K', complet: 'Adem Kutlu', licence: '3598139 V', classement: '40' },
+  { nom: 'Malone L', complet: 'Malone Liaigre', licence: '9125930 N', classement: 'NC' },
+  { nom: 'Manohe L', complet: 'Manohe Liaigre', licence: '9125935 U', classement: 'NC' },
+  { nom: 'Johann L', complet: 'Johann Liard', licence: '9269783 A', classement: '30' },
+  { nom: 'Samy L', complet: 'Samy Liege', licence: '5911470 K', classement: '30/4' },
+  { nom: 'Bruno M', complet: 'Bruno Mariaz', licence: '9126011 B', classement: 'NC' },
+  { nom: 'Sofiane M', complet: 'Sofiane Mébarka', licence: '1931054 W', classement: 'NC' },
+  { nom: 'Julien M', complet: 'Julien Méchineau', licence: '1198169 G', classement: '30/3' },
+  { nom: 'Eliott M', complet: 'Eliott Metaireau Kutlu', licence: '9125968 E', classement: 'NC' },
+  { nom: 'Anthonin M', complet: 'Anthonin Mignet', licence: '0717900 A', classement: '40' },
+  { nom: 'Simon P', complet: 'Simon Pacteau', licence: '3598142 Y', classement: '40' },
+  { nom: 'Diego P', complet: 'Diego Parra', licence: '3598146 C', classement: 'NC' },
+  { nom: 'Manoé P', complet: 'Manoé Pasquiet', licence: '2029985 E', classement: 'NC' },
+  { nom: 'Sylvain P', complet: 'Sylvain Peault', licence: '7882502 L', classement: '30/2' },
+  { nom: 'Nicolas P', complet: 'Nicolas Petiot', licence: '2912430 J', classement: '30/4' },
+  { nom: 'Thomas P', complet: 'Thomas Pichodo', licence: '0467918 F', classement: '40' },
+  { nom: 'Xavier P', complet: 'Xavier Pichodo', licence: '5742413 C', classement: '40' },
+  { nom: 'Thibault P', complet: 'Thibault Pineau', licence: '2596438 P', classement: '40' },
+  { nom: 'Anthony P', complet: 'Anthony Plassan', licence: '3266667 Z', classement: '30/1' },
+  { nom: 'Pierre P', complet: 'Pierre Potier', licence: '3598148 E', classement: 'NC' },
+  { nom: 'Mathew R', complet: 'Mathew Raveleau', licence: '0717901 B', classement: 'NC' },
+  { nom: 'Nolan R', complet: 'Nolan Richard', licence: '2596445 X', classement: 'NC' },
+  { nom: 'Jonathan R', complet: 'Jonathan Roger', licence: '4331409 C', classement: 'NC' },
+  { nom: 'Mathéo R', complet: 'Mathéo Roirand', licence: '3711504 T', classement: 'NC' },
+  { nom: 'Quentin S', complet: 'Quentin Simon', licence: '9125985 Y', classement: '40' },
+  { nom: 'Alexandre Y', complet: 'Alexandre You', licence: '1198155 S', classement: '40' },
+  { nom: 'Jacky Y', complet: 'Jacky Youx', licence: '5631119 F', classement: '30/2' },
 ];
+
+/** Le nom d'une ligne de l'onglet Joueurs correspond-il à ce licencié ? (« Paul G », « Paul Guitton », « Paul Gu »…) */
+function nomCorrespond_(nomAppli, j) {
+  var cle = cleNom_(nomAppli), prenom = cleNom_(j.nom.split(' ')[0]), famille = cleNom_(j.complet).slice(prenom.length);
+  if (cle === cleNom_(j.nom) || cle === cleNom_(j.complet)) return true;
+  if (cle.indexOf(prenom) !== 0) return false;
+  var reste = cle.slice(prenom.length);
+  return reste.length > 0 && famille.indexOf(reste) === 0;
+}
 
 function mettreAJourClassementsUneFois_() {
   var props = PropertiesService.getScriptProperties();
-  var cleProp = 'classements_maj_' + MAJ_CLASSEMENTS_LE;
+  // 2e passage (« _b ») : recherche par nom plus souple, pour ceux qui n'avaient pas été retrouvés.
+  var cleProp = 'classements_maj_' + MAJ_CLASSEMENTS_LE + '_b';
   if (props.getProperty(cleProp)) return;
   var verrou = LockService.getScriptLock();
   verrou.waitLock(20000);
@@ -887,8 +897,11 @@ function mettreAJourClassementsUneFois_() {
       var licenceCle = j.licence.replace(/\s/g, '');
       var i = lignes.map(licenceDe).indexOf(licenceCle);
       if (i === -1) {
-        i = lignes.map(function (l) { return cleNom_(l[0]); }).indexOf(cleNom_(j.nom));
-        if (i !== -1 && licenceDe(lignes[i]) && licenceDe(lignes[i]) !== licenceCle) i = -1; // un homonyme
+        var candidats = [];
+        lignes.forEach(function (l, k) {
+          if (String(l[0]).trim() && nomCorrespond_(l[0], j) && (!licenceDe(l) || licenceDe(l) === licenceCle)) candidats.push(k);
+        });
+        if (candidats.length === 1) i = candidats[0]; // plusieurs possibles : on ne devine pas
       }
       if (i === -1 || pris[i] || !String(lignes[i][0]).trim()) return;
       pris[i] = true;
