@@ -1349,6 +1349,16 @@ var RESULTATS_INITIAUX = [
       ['Double 1', 'Pierre D / Anthony P', '13 ; 13', 'Timeo Morteau / Jean Christophe Martin', '10 ; 11', '4-6 4-6', 'Perdu'],
     ],
   },
+  {
+    date: '2026-11-15', equipe: 'Hommes 2', adversaire: 'Tennis Rives de l\'Yon 1', lieu: 'Domicile',
+    parties: [
+      ['Simple 1', 'Jacky Y', '30/3', 'Emmanuel Rambaud', '30/1', '6-4 6-7(4) 7-5', 'Gagné'],
+      ['Simple 2', 'Julien M', '30/3', 'Gwenael Rousseau', '30/1', '5-7 1-6', 'Perdu'],
+      ['Simple 3', 'Adem K', '40', 'Nicolas Rousseau', '30/4', '0-6 0-6', 'Perdu'],
+      ['Simple 4', 'Sofiane M', 'NC', 'Christophe Arnoux', '40', '3-6 0-6', 'Perdu'],
+      ['Double 1', 'Jacky Y / Julien M', '15 ; 15', 'Gwenael Rousseau / Emmanuel Rambaud', '13 ; 13', '3-6 4-6', 'Perdu'],
+    ],
+  },
 ];
 
 /** « 2026-10-18|Hommes 1 » pour une ligne de l'onglet Résultats. */
