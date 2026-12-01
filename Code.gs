@@ -708,6 +708,7 @@ function importerJoueurs(jeton, joueurs, supprimer) {
       supprimerSansVerrou_(String(nom));
       bilan.supprimes.push(String(nom));
     });
+    PropertiesService.getScriptProperties().setProperty('classements_maj_le', Utilities.formatDate(maintenant, 'Europe/Paris', 'yyyy-MM-dd'));
     SpreadsheetApp.flush();
   } finally {
     verrou.releaseLock();
@@ -806,6 +807,96 @@ function importerLicencesUneFois_() {
       }
       props.setProperty(cle(j), maintenant.toISOString());
     });
+    SpreadsheetApp.flush();
+  } finally {
+    verrou.releaseLock();
+  }
+}
+
+// Classements (et licences manquantes) relevés sur l'export FFT « Liste des adhérents » du 01/12/2026
+// (hommes du club ; seuls nom, licence et classement). Ne touche qu'aux joueurs déjà dans l'onglet
+// Joueurs, retrouvés par leur licence, sinon par leur nom s'ils n'ont pas encore de licence (ou la même) :
+// n'ajoute personne. Met le classement à jour et complète la licence si elle manque.
+var MAJ_CLASSEMENTS_LE = '2026-12-01';
+var CLASSEMENTS_A_METTRE_A_JOUR = [
+  { nom: 'Jacques B', licence: '9466127 T', classement: '40' },
+  { nom: 'Gabriel B', licence: '9148619 A', classement: 'NC' },
+  { nom: 'Loris B', licence: '2596472 B', classement: 'NC' },
+  { nom: 'Lenzo B', licence: '2591720 L', classement: 'NC' },
+  { nom: 'Baptiste B', licence: '4331416 K', classement: 'NC' },
+  { nom: 'Pierre C', licence: '1744628 J', classement: 'NC' },
+  { nom: 'Cédric C', licence: '6177519 U', classement: 'NC' },
+  { nom: 'Fabien C', licence: '7362942 X', classement: '30/3' },
+  { nom: 'Julian C', licence: '0198457 N', classement: '30/1' },
+  { nom: 'Pierre D', licence: '1355779 X', classement: '30/1' },
+  { nom: 'Marceau G', licence: '4331405 Y', classement: 'NC' },
+  { nom: 'Soan G', licence: '2912424 C', classement: 'NC' },
+  { nom: 'Théo G', licence: '9125927 K', classement: 'NC' },
+  { nom: 'Alexandre G', licence: '2866450 F', classement: 'NC' },
+  { nom: 'Louis G', licence: '4331408 B', classement: '40' },
+  { nom: 'Emmanuel G', licence: '1198167 E', classement: '30/3' },
+  { nom: 'Adrien G', licence: '4138527 Y', classement: '30/3' },
+  { nom: 'Florent G', licence: '3963761 K', classement: '30/1' },
+  { nom: 'Paul G', licence: '9890874 Z', classement: '40' },
+  { nom: 'Alexis H', licence: '2596557 U', classement: '40' },
+  { nom: 'Matthieu J', licence: '4030840 X', classement: '30/1' },
+  { nom: 'Camille K', licence: '2912429 H', classement: 'NC' },
+  { nom: 'Adem K', licence: '3598139 V', classement: '40' },
+  { nom: 'Malone L', licence: '9125930 N', classement: 'NC' },
+  { nom: 'Manohe L', licence: '9125935 U', classement: 'NC' },
+  { nom: 'Johann L', licence: '9269783 A', classement: '30' },
+  { nom: 'Samy L', licence: '5911470 K', classement: '30/4' },
+  { nom: 'Bruno M', licence: '9126011 B', classement: 'NC' },
+  { nom: 'Sofiane M', licence: '1931054 W', classement: 'NC' },
+  { nom: 'Julien M', licence: '1198169 G', classement: '30/3' },
+  { nom: 'Eliott M', licence: '9125968 E', classement: 'NC' },
+  { nom: 'Anthonin M', licence: '0717900 A', classement: '40' },
+  { nom: 'Simon P', licence: '3598142 Y', classement: '40' },
+  { nom: 'Diego P', licence: '3598146 C', classement: 'NC' },
+  { nom: 'Manoé P', licence: '2029985 E', classement: 'NC' },
+  { nom: 'Sylvain P', licence: '7882502 L', classement: '30/2' },
+  { nom: 'Nicolas P', licence: '2912430 J', classement: '30/4' },
+  { nom: 'Thomas P', licence: '0467918 F', classement: '40' },
+  { nom: 'Xavier P', licence: '5742413 C', classement: '40' },
+  { nom: 'Thibault P', licence: '2596438 P', classement: '40' },
+  { nom: 'Anthony P', licence: '3266667 Z', classement: '30/1' },
+  { nom: 'Pierre P', licence: '3598148 E', classement: 'NC' },
+  { nom: 'Mathew R', licence: '0717901 B', classement: 'NC' },
+  { nom: 'Nolan R', licence: '2596445 X', classement: 'NC' },
+  { nom: 'Jonathan R', licence: '4331409 C', classement: 'NC' },
+  { nom: 'Mathéo R', licence: '3711504 T', classement: 'NC' },
+  { nom: 'Quentin S', licence: '9125985 Y', classement: '40' },
+  { nom: 'Alexandre Y', licence: '1198155 S', classement: '40' },
+  { nom: 'Jacky Y', licence: '5631119 F', classement: '30/2' },
+];
+
+function mettreAJourClassementsUneFois_() {
+  var props = PropertiesService.getScriptProperties();
+  var cleProp = 'classements_maj_' + MAJ_CLASSEMENTS_LE;
+  if (props.getProperty(cleProp)) return;
+  var verrou = LockService.getScriptLock();
+  verrou.waitLock(20000);
+  try {
+    if (props.getProperty(cleProp)) return;
+    var sheet = colonnesClassement_();
+    var maintenant = new Date();
+    var lignes = lireLignes_(ONGLET_JOUEURS);
+    var licenceDe = function (l) { return String(l[5] || '').replace(/\s/g, '').toUpperCase(); };
+    var pris = {};
+    CLASSEMENTS_A_METTRE_A_JOUR.forEach(function (j) {
+      var licenceCle = j.licence.replace(/\s/g, '');
+      var i = lignes.map(licenceDe).indexOf(licenceCle);
+      if (i === -1) {
+        i = lignes.map(function (l) { return cleNom_(l[0]); }).indexOf(cleNom_(j.nom));
+        if (i !== -1 && licenceDe(lignes[i]) && licenceDe(lignes[i]) !== licenceCle) i = -1; // un homonyme
+      }
+      if (i === -1 || pris[i] || !String(lignes[i][0]).trim()) return;
+      pris[i] = true;
+      var licence = String(lignes[i][5] || '').trim() || j.licence;
+      sheet.getRange(i + 2, 4, 1, 3).setValues([[j.classement, maintenant, licence]]);
+    });
+    props.setProperty('classements_maj_le', MAJ_CLASSEMENTS_LE);
+    props.setProperty(cleProp, maintenant.toISOString());
     SpreadsheetApp.flush();
   } finally {
     verrou.releaseLock();
@@ -1531,6 +1622,7 @@ function getDonnees() {
   nettoyerJoueursUneFois_();
   ajouterJoueursUneFois_();
   importerLicencesUneFois_();
+  mettreAJourClassementsUneFois_();
   dedoublonnerResultatsUneFois_();
   importerResultatsUneFois_();
   importerPoulesUneFois_();
@@ -1568,6 +1660,8 @@ function getDonnees() {
     calendrier: lireRencontres_(true),
     resultats: lireResultats_(),
     poules: lirePoules_(),
+    // Date de la dernière mise à jour de tous les classements (import FFT), 'aaaa-mm-jj'.
+    classementsMajLe: PropertiesService.getScriptProperties().getProperty('classements_maj_le') || '',
   };
 }
 

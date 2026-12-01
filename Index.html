@@ -859,12 +859,17 @@
     function ecranLicences() {
       var tries = donnees.joueurs.slice().sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); });
       return '<div class="cap">' + boutonAccueil() + '<h2>🪪 Licences</h2>' +
-        '<p class="sous">Numéro de licence FFT de chaque joueur, à utiliser pour la feuille de match si l\'équipe n\'a pas été validée.</p></div>' +
+        '<p class="sous">Numéro de licence FFT (et classement) de chaque joueur, à utiliser pour la feuille de match si l\'équipe n\'a pas été validée.</p></div>' +
         '<div class="carte"><table class="classement"><thead><tr><th>Joueur</th><th>Licence</th></tr></thead><tbody>' +
         tries.map(function (j) {
-          return '<tr' + (j.nom === moi ? ' class="nous"' : '') + '><td>' + esc(j.nom) + '</td>' +
+          return '<tr' + (j.nom === moi ? ' class="nous"' : '') + '><td>' + esc(j.nom) + pastilleClassement(j) + '</td>' +
             '<td>' + (j.licence ? esc(j.licence) : '<span class="sous">—</span>') + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
+        }).join('') + '</tbody></table>' + majClassements() + '</div>';
+    }
+
+    /** Petite ligne discrète : date de la dernière mise à jour des classements FFT. */
+    function majClassements() {
+      return donnees.classementsMajLe ? '<p class="maj">Classements FFT mis à jour le ' + esc(dateDansPhrase(donnees.classementsMajLe)) + '</p>' : '';
     }
 
     // ======================= Résultats =======================
@@ -1660,6 +1665,7 @@
       html += '<p class="sous">Les classements FFT peuvent changer chaque mois. Choisis le classement de chaque joueur, ' +
         'ou touche <b>✓ Bon</b> s\'il n\'a pas changé.' + (n ? ' <b>' + n + ' à vérifier.</b>' : ' Tout est à jour.') + '</p>' +
         '<button class="gros second" data-vue="cap-import" style="margin:0 0 14px">📥 Importer la liste FFT (Excel)</button>';
+      var maj = majClassements();
       html += '<div class="carte">' + donnees.joueurs.map(function (j) {
         var perime = classementPerime(j);
         var detail = !j.classement ? '<span class="pastille manque">pas de classement</span>'
@@ -1670,7 +1676,7 @@
             return '<option' + (c === j.classement ? ' selected' : '') + '>' + esc(c) + '</option>';
           }).join('') + '</select>' +
           (j.classement && perime ? '<button data-toujours-bon="' + esc(j.nom) + '">✓ Bon</button>' : '') + '</div></div>';
-      }).join('') + '</div>';
+      }).join('') + maj + '</div>';
       return html + '</div>';
     }
 
@@ -1803,6 +1809,7 @@
       appelCap('importerJoueurs', [envoi, supprimer], function (b) {
         var n = function (x, mot) { return x.length + ' ' + mot + (x.length > 1 ? 's' : ''); };
         importPlan = null;
+        donnees.classementsMajLe = new Date().toISOString().slice(0, 10);
         messageCap = 'Import terminé : ' + n(b.ajoutes, 'ajouté') + ', ' + n(b.classements, 'classement') + ' modifié' + (b.classements.length > 1 ? 's' : '') +
           (b.renommes.length ? ', ' + n(b.renommes, 'renommé') : '') + (b.supprimes.length ? ', ' + n(b.supprimes, 'supprimé') : '') + '.';
         allerA('cap-classements', true);
