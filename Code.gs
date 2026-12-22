@@ -1379,6 +1379,16 @@ var RESULTATS_INITIAUX = [
       ['Double 1', 'Matthieu J / Jacky Y', '13 ; 14', 'Jeremy Caillaud / Romain Guiho', '14 ; 14', '6-1 6-2', 'Gagné'],
     ],
   },
+  {
+    date: '2026-12-20', equipe: 'Hommes 1', adversaire: 'TC de Montaigu 5', lieu: 'Extérieur',
+    parties: [
+      ['Simple 1', 'Johann L', '30', 'Aurélien Mathe', '30/2', '0-6 4-6', 'Perdu'],
+      ['Simple 2', 'Anthony P', '30/1', 'Maxime Bourgeois', '30/3', '6-0 6-1', 'Gagné'],
+      ['Simple 3', 'Florent G', '30/1', 'Frédéric Gouin', '30/4', '6-0 6-1', 'Gagné'],
+      ['Simple 4', 'Julian C', '30/1', 'Matthieu Keraudran', '30/4', '6-4 6-1', 'Gagné'],
+      ['Double 1', 'Johann L / Anthony P', '12 ; 13', 'Maxime Bourgeois / Frédéric Gouin', '15 ; 16', '6-4 6-1', 'Gagné'],
+    ],
+  },
 ];
 
 /** « 2026-10-18|Hommes 1 » pour une ligne de l'onglet Résultats. */
@@ -1579,6 +1589,14 @@ var POULES_INITIALES = [
     lignes: [[1, 'Tennis Rives de l\'Yon 1', 10, 3, 1], [2, 'TC Bellevigny 2', 10, 3, 1], [3, 'TC Macheen 2', 9, 3, 0],
       [4, 'TC Bazogeais 2', 8, 2, 2], [5, 'TC Loulaysien 3', 7, 2, 1], [6, 'St Etienne Palluau Tennis 1', 6, 1, 3],
       [7, 'TC Mouchampais 2', 6, 1, 3], [8, 'Tennis Club Flavois 1', 4, 0, 4]],
+  },
+  // 22/12/2026 : classement après la rencontre du 20/12 (H1 4-1 à Montaigu 5), relevé Ten'Up. Talmont : 9 points, pénalité de 1 point déduite.
+  {
+    cle: '2026-12-22', remplacer: true,
+    equipe: 'Hommes 1', poule: 'Phase préliminaire – Poule C',
+    lignes: [[1, 'TC des Clouzeaux 2', 12, 4, 0], [2, 'Ste Hermine TC 1', 12, 4, 0], [3, 'Talmont Tennis Club (TTC) 2', 9, 3, 1],
+      [4, 'TC Bazogeais 1', 8, 2, 2], [5, 'TC Les Achards 2', 8, 2, 2], [6, 'TC de Montaigu 5', 6, 1, 3],
+      [7, 'Atlantique TC 85 3', 4, 0, 4], [8, 'TC de Montaigu 4', 4, 0, 4]],
   },
 ];
 
