@@ -931,11 +931,11 @@
           '<span class="club">' + esc(res.adversaire) + '</span><span class="pts' + (pts.eux > pts.nous ? ' gagne' : '') + '">' + pts.eux + '</span>' +
         '</div>' + verdict +
         '<details' + (res.parties.some(function (p) { return p.nous.indexOf(moi) !== -1; }) ? ' open' : '') + '><summary>Détail des ' + res.parties.length + ' parties</summary>' +
-          res.parties.map(blocPartie).join('') +
+          res.parties.map(function (p) { return blocPartie(p, res.adversaire); }).join('') +
         '</details></div>';
     }
 
-    function blocPartie(p) {
+    function blocPartie(p, adversaire) {
       var issue = issuePartie(p), sets = setsDe(p.score);
       var camp = function (noms, clts, club, eux) {
         var gagnant = issue === (eux ? 'Perdu' : 'Gagné');
@@ -950,7 +950,7 @@
           }).join('') : (eux ? '' : '<span>' + esc(p.score) + '</span>')) + '</div></div>';
       };
       return '<div class="partie"><div class="partie-titre">🎾 ' + esc(p.partie) + '</div>' +
-        camp(p.nous, p.cltNous, 'TC Bazoges', false) + camp(p.eux, p.cltEux, '', true) + '</div>';
+        camp(p.nous, p.cltNous, 'TC Bazoges', false) + camp(p.eux, p.cltEux, adversaire || '', true) + '</div>';
     }
 
     /** Tous les matchs du club, par date ; chacun peut répondre sur chaque match. */
